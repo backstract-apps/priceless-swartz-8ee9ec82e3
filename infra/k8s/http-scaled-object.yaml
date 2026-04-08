@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: priceless-swartz-8ee9ec82e3-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-1d00e1-coll-778ca399a08447bab3831babb94b86f2/ # e.g. /infallible-naveen-... priceless-swartz-8ee9ec82e3/
+  scaleTargetRef:
+    name: priceless-swartz-8ee9ec82e3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: priceless-swartz-8ee9ec82e3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
